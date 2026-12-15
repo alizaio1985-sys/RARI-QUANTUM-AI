@@ -49,4 +49,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create android-v0.8.1 dist/RARI-QUANTUM-AI.apk --target "$GITHUB_SHA" --title "RARI QUANTUM AI Android v0.8.1" --notes "Android test build. Live read-only market feeds: Kraken Spot BTC and Biquote gold CFD reference. No trading execution. Test signing key; future builds may require reinstalling. Live data depends on network and providers."
+          gh release create android-v0.9 dist/RARI-QUANTUM-AI.apk --target "$GITHUB_SHA" --title "RARI QUANTUM AI Android v0.9" --notes "Five-tab Android AI Expert test build. Live read-only market feeds: Kraken Spot BTC and Biquote gold CFD reference. No trading execution. Test signing key; future builds may require reinstalling. Live data depends on network and providers."
