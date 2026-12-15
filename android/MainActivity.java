@@ -58,6 +58,13 @@ public class MainActivity extends Activity {
                     catch(IOException e){return error(404,"Not Found");}
                 }
                 if("/kraken-public/OHLC".equals(u.getPath()))return kraken(u);
+                if("/rari-market/gold-tick".equals(u.getPath()))return fetchMarket("https://biquote.io/api/XAUUSD");
+                if("/rari-market/spot".equals(u.getPath()))return fetchMarket("https://xaus.com/api/v1/spot?compact=1");
+                if("/rari-market/gold-bars".equals(u.getPath())){
+                    String m=u.getQueryParameter("interval");
+                    if(!Arrays.asList("1m","5m","15m","30m","1h","4h").contains(m))return error(400,"Bad Request");
+                    return fetchMarket("https://biquote.io/api/XAUUSD/ohlc?interval="+m+"&limit=300");
+                }
                 return error(404,"Not Found");
             }
         });
@@ -80,9 +87,12 @@ public class MainActivity extends Activity {
     private WebResourceResponse kraken(Uri uri){
         String pair=uri.getQueryParameter("pair"), interval=uri.getQueryParameter("interval");
         if(!"XBTUSD".equals(pair)||!Arrays.asList("1","5","15","30","60","240").contains(interval))return error(400,"Bad Request");
+        return fetchMarket("https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval="+interval);
+    }
+    private WebResourceResponse fetchMarket(String endpoint){
         HttpURLConnection con=null;
         try{
-            URL url=new URL("https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval="+interval);
+            URL url=new URL(endpoint);
             con=(HttpURLConnection)url.openConnection();con.setConnectTimeout(6000);con.setReadTimeout(8000);
             con.setInstanceFollowRedirects(false);con.setRequestProperty("Accept","application/json");
             if(con.getResponseCode()!=200)return error(502,"Bad Gateway");
